@@ -5,9 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Opportunities archive — Amend.</title>
     <meta name="description" content="Opportunities archived by Amend.">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Amend.">
+    <meta property="og:title" content="Opportunities archive — Amend.">
+    <meta property="og:description" content="Scholarships, summer programs, and student opportunities gathered in one place by Amend.">
+    <meta property="og:url" content="https://www.amend.co.in/opportunities.html">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <script>
-      try { if (localStorage.getItem('amend-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+      try {
+        if (localStorage.getItem('amend-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0f0f12');
+        }
+      } catch (e) {}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,9 +165,11 @@
       (function () {
         var btn = document.getElementById('theme-toggle');
         var root = document.documentElement;
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
         function sync() {
           var dark = root.dataset.theme === 'dark';
           btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+          if (themeMeta) themeMeta.setAttribute('content', dark ? '#0f0f12' : '#ffffff');
         }
         sync();
         btn.addEventListener('click', function () {
