@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Geist+Mono:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="styles.css?v=20261215d">
+    <link rel="stylesheet" href="styles.css?v=20261215e">
   </head>
   <body>
     <header class="site-header">
@@ -40,11 +40,18 @@
           </svg>
         </a>
         <div class="header-right">
-          <nav class="nav" aria-label="Primary navigation">
+          <nav class="nav" id="site-nav" aria-label="Primary navigation">
+            <span class="nav-more">
+              <a href="#section-one">Section One</a>
+            </span>
             <a href="index.html">Home</a>
-            <a href="#section-one">Section One</a>
             <a href="#cards">Cards</a>
             <a href="#links">Links</a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="More navigation links">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
           </nav>
           <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle dark mode">
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -167,6 +174,20 @@
           try { localStorage.setItem('amend-theme', dark ? 'light' : 'dark'); } catch (e) {}
           sync();
         });
+        var nav = document.getElementById('site-nav');
+        var navBtn = document.getElementById('nav-toggle');
+        if (nav && navBtn) {
+          navBtn.addEventListener('click', function () {
+            var open = nav.classList.toggle('is-open');
+            navBtn.setAttribute('aria-expanded', String(open));
+          });
+          nav.addEventListener('click', function (e) {
+            if (e.target.closest('a')) {
+              nav.classList.remove('is-open');
+              navBtn.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
       })();
     </script>
   </body>

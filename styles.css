@@ -159,6 +159,14 @@ a:hover {
   gap: 4px;
 }
 
+.nav-more {
+  display: contents;
+}
+
+.nav-toggle {
+  display: none;
+}
+
 .nav a {
   font-size: 15px;
   font-weight: 600;
@@ -1157,23 +1165,69 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   .nav {
     grid-column: 1 / -1;
     grid-row: 2;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 4px;
-    margin: 0 calc(var(--pad-x) * -1);
-    padding: 0 var(--pad-x) 2px;
   }
 
-  .nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .nav a {
+  .nav > a {
+    order: 1;
     white-space: nowrap;
+    padding: 6px 11px;
+    font-size: 13.5px;
+  }
+
+  .nav-toggle {
+    order: 2;
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
     flex-shrink: 0;
-    padding: 6px 12px;
+  }
+
+  .nav-toggle:hover {
+    background: var(--surface-hover);
+  }
+
+  .nav-toggle svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+    transition: transform 0.18s ease;
+  }
+
+  .nav.is-open .nav-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .nav-more {
+    order: 3;
+    width: 100%;
+    display: none;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-top: 8px;
+    margin-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+
+  .nav.is-open .nav-more {
+    display: flex;
+  }
+
+  .nav-more a {
+    white-space: nowrap;
+    padding: 6px 11px;
     font-size: 13.5px;
   }
 
