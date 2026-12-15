@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page Title — Amend.</title>
+    <meta name="description" content="Short description of this page.">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script>
+      try { if (localStorage.getItem('amend-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Geist+Mono:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css?v=20261215c">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="Amend. home">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="9" height="9" rx="2" fill="currentColor"/>
+            <rect x="2" y="13" width="9" height="9" rx="2" fill="currentColor"/>
+            <rect x="13" y="13" width="9" height="9" rx="2" fill="currentColor"/>
+            <rect x="14.5" y="0.5" width="9" height="9" rx="2" fill="var(--px-green)"/>
+          </svg>
+          <svg class="brand-wordmark" viewBox="0 0 61 20" fill="none" aria-hidden="true">
+            <path fill="currentColor" d="M0 0h10v20H8v-8H2v8H0V0Zm2 2v8h6V2H2Zm10 8h12v10h-2v-8h-3v8h-2v-8h-3v8h-2V10Zm14 0h9v6h-7v2h7v2h-9V10Zm2 2v2h5v-2h-5Zm9-2h9v10h-2v-8h-5v8h-2V10Zm11 0h7V0h2v20h-9V10Zm2 2v6h5v-6h-5Z"/>
+            <rect x="59" y="18" width="2" height="2" fill="var(--px-green)"/>
+          </svg>
+        </a>
+        <div class="header-right">
+          <nav class="nav" aria-label="Primary navigation">
+            <a href="index.html">Home</a>
+            <a href="#section-one">Section One</a>
+            <a href="#cards">Cards</a>
+            <a href="#links">Links</a>
+          </nav>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap" id="top">
+      <div class="page-head">
+        <p class="page-kicker"><span class="px px-green" aria-hidden="true"></span>Kicker</p>
+        <h1 class="page-title">Page headline goes here.</h1>
+        <p class="page-sub">A short, friendly one-line summary of what this page is about.</p>
+      </div>
+
+      <section class="section" id="section-one" aria-labelledby="s1-title">
+        <h2 class="section-label" id="s1-title"><span class="px px-cyan" aria-hidden="true"></span>Section One</h2>
+        <div class="section-body">
+          <p class="lede">Bold leading statement for this section.</p>
+          <div class="prose-grid">
+            <p>Left column copy. Keeps wide screens balanced without wasting half the viewport.</p>
+            <p>Right column copy. Stacks automatically into a single column on smaller screens.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="cards" aria-labelledby="cards-title">
+        <h2 class="section-label" id="cards-title"><span class="px px-yellow" aria-hidden="true"></span>Cards</h2>
+        <div class="section-body">
+          <p class="lede">Two-column rounded cards.</p>
+          <div class="projects-grid">
+            <article class="project-card">
+              <div class="project-head">
+                <div>
+                  <div class="project-title-wrap">
+                    <span class="px px-purple" aria-hidden="true"></span>
+                    <h3 class="project-name">Card Title</h3>
+                  </div>
+                  <span class="project-meta">meta.amend.co.in</span>
+                </div>
+                <div class="badges">
+                  <span class="badge badge-live">Live</span>
+                </div>
+              </div>
+              <p>Short description of the item, project, or feature.</p>
+              <div class="project-foot">
+                <a class="btn btn-primary btn-sm" href="#">Primary action &rarr;</a>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-head">
+                <div>
+                  <div class="project-title-wrap">
+                    <span class="px px-green" aria-hidden="true"></span>
+                    <h3 class="project-name">Second Card</h3>
+                  </div>
+                  <span class="project-meta">v0.1</span>
+                </div>
+                <div class="badges">
+                  <span class="badge">Draft</span>
+                </div>
+              </div>
+              <p>Another card with a quiet status note in the footer.</p>
+              <div class="project-foot">
+                <span class="project-note">In development</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="links" aria-labelledby="links-title">
+        <h2 class="section-label" id="links-title"><span class="px px-red" aria-hidden="true"></span>Links</h2>
+        <div class="section-body">
+          <p class="lede">Clean link list.</p>
+          <ul class="link-list">
+            <li>
+              <a href="#">
+                <span>First link</span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <span>Second link</span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap site-footer">
+      <span>Amend.</span>
+      <span>Technology, distinctly human.</span>
+    </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        var root = document.documentElement;
+        function sync() {
+          var dark = root.dataset.theme === 'dark';
+          btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+        sync();
+        btn.addEventListener('click', function () {
+          var dark = root.dataset.theme === 'dark';
+          if (dark) { delete root.dataset.theme; } else { root.dataset.theme = 'dark'; }
+          try { localStorage.setItem('amend-theme', dark ? 'light' : 'dark'); } catch (e) {}
+          sync();
+        });
+      })();
+    </script>
+  </body>
+</html>

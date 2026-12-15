@@ -5,225 +5,168 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Opportunities archive — Amend.</title>
     <meta name="description" content="Opportunities archived by Amend.">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script>
+      try { if (localStorage.getItem('amend-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Geist+Mono:wght@400..700&display=swap">
-    <link rel="stylesheet" href="styles.css?v=20261114b">
-    <script>
-      // Agent view: a plain-text version of the page for AI agents.
-      // On with ?agent (or ?agent=1), off with ?agent=0, otherwise the saved choice.
-      try {
-        var q = new URLSearchParams(location.search).get('agent');
-        var agentOn = q !== null ? q !== '0' : localStorage.getItem('amend-agent') === '1';
-        if (agentOn) document.documentElement.classList.add('agent');
-      } catch (e) {}
-    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Geist+Mono:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css?v=20261215c">
   </head>
   <body>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-      <symbol id="icon-folder-line" viewBox="0 0 32 26">
-        <path d="M1.5 4.5h10l3 3h16v17h-29z" fill="rgba(255,255,255,.18)" stroke="currentColor" stroke-width="1.5"/>
-      </symbol>
-      <symbol id="icon-console" viewBox="0 0 32 26">
-        <rect x="1.5" y="1.5" width="29" height="23" fill="rgba(255,255,255,.08)" stroke="currentColor" stroke-width="1.5"/>
-        <path d="M7 9l4 3.5L7 16M13.5 17h7" fill="none" stroke="currentColor" stroke-width="1.5"/>
-      </symbol>
-      <symbol id="icon-archive" viewBox="0 0 32 26">
-        <rect x="1.5" y="1.5" width="29" height="7" fill="rgba(255,255,255,.08)" stroke="currentColor" stroke-width="1.5"/>
-        <path d="M3.5 8.5v16h25v-16M12 13.5h8" fill="none" stroke="currentColor" stroke-width="1.5"/>
-      </symbol>
-    </svg>
-    <header class="menubar">
-      <a class="brand" href="index.html" aria-label="Amend. home">
-        <img src="assets/logo-mac-small-dark.png" alt="" width="80" height="25">
-      </a>
-      <nav class="menu" aria-label="Primary navigation">
-        <a href="index.html#who-we-are">Who we are</a>
-        <a href="index.html#ideas">Ideas</a>
-        <a href="index.html#mission">Mission</a>
-        <a href="index.html#projects">Projects</a>
-        <a href="opportunities.html" aria-current="page">Opportunities</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-      <button type="button" class="agent-btn" id="agent-toggle" aria-pressed="false" title="Plain-text view for AI agents and screen readers">
-        <span class="agent-glyph" aria-hidden="true">{}</span>
-        Agent
-      </button>
-      <button type="button" class="launch-btn" id="launch-btn" aria-expanded="false" aria-controls="launcher">
-        <span class="launch-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        Launch
-      </button>
-      <span class="clock" id="clock" aria-hidden="true"></span>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="Amend. home">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="9" height="9" rx="2" fill="currentColor"/>
+            <rect x="2" y="13" width="9" height="9" rx="2" fill="currentColor"/>
+            <rect x="13" y="13" width="9" height="9" rx="2" fill="currentColor"/>
+            <rect x="14.5" y="0.5" width="9" height="9" rx="2" fill="var(--px-green)"/>
+          </svg>
+          <svg class="brand-wordmark" viewBox="0 0 61 20" fill="none" aria-hidden="true">
+            <path fill="currentColor" d="M0 0h10v20H8v-8H2v8H0V0Zm2 2v8h6V2H2Zm10 8h12v10h-2v-8h-3v8h-2v-8h-3v8h-2V10Zm14 0h9v6h-7v2h7v2h-9V10Zm2 2v2h5v-2h-5Zm9-2h9v10h-2v-8h-5v8h-2V10Zm11 0h7V0h2v20h-9V10Zm2 2v6h5v-6h-5Z"/>
+            <rect x="59" y="18" width="2" height="2" fill="var(--px-green)"/>
+          </svg>
+        </a>
+        <div class="header-right">
+          <nav class="nav" aria-label="Primary navigation">
+            <a href="index.html#who-we-are">Who we are</a>
+            <a href="index.html#ideas">Ideas</a>
+            <a href="index.html#mission">Mission</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="opportunities.html" aria-current="page">Opportunities</a>
+            <a href="index.html#contact">Contact</a>
+          </nav>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+          </button>
+        </div>
+      </div>
     </header>
 
-    <div class="window launcher" id="launcher" role="dialog" aria-label="Launcher" hidden>
-      <div class="titlebar">
-        <span class="pixel pixel-green" aria-hidden="true"></span>
-        <span class="window-title">Applications</span>
-        <button type="button" class="winbtn" id="launcher-close" aria-label="Close launcher">&times;</button>
+    <main class="wrap" id="opportunities">
+      <div class="page-head">
+        <p class="page-kicker"><span class="px px-red" aria-hidden="true"></span>Archive</p>
+        <h1 class="page-title" id="opp-title">Opportunities archive</h1>
+        <p class="page-sub">Opportunities, archived.</p>
       </div>
-      <nav class="tiles" aria-label="Launcher navigation">
-          <a class="tile" href="index.html#who-we-are"><span class="app-icon app-icon-green" aria-hidden="true">W</span><span>Who we are</span></a>
-          <a class="tile" href="index.html#ideas"><span class="app-icon app-icon-yellow" aria-hidden="true">I</span><span>Ideas</span></a>
-          <a class="tile" href="index.html#mission"><span class="app-icon app-icon-cyan" aria-hidden="true">M</span><span>Mission</span></a>
-          <a class="tile" href="index.html#projects"><span class="app-icon app-icon-purple" aria-hidden="true">P</span><span>Projects</span></a>
-          <a class="tile" href="opportunities.html" aria-current="page"><span class="app-icon app-icon-red" aria-hidden="true">O</span><span>Opportunities</span></a>
-          <a class="tile" href="index.html#contact"><span class="app-icon app-icon-green" aria-hidden="true">C</span><span>Contact</span></a>
-      </nav>
-    </div>
 
-    <nav class="desk-icons desk-icons-left" aria-label="Desktop shortcuts">
-      <a class="desk-icon" href="index.html#top"><svg aria-hidden="true"><use href="#icon-folder-line"/></svg><span>c:/amend</span></a>
-      <a class="desk-icon" href="index.html#projects"><svg aria-hidden="true"><use href="#icon-folder-line"/></svg><span>projects</span></a>
-    </nav>
-    <div class="desk-icons desk-icons-right">
-      <button type="button" class="desk-icon" data-open-controls><svg aria-hidden="true"><use href="#icon-console"/></svg><span>console</span></button>
-      <a class="desk-icon" href="opportunities.html"><svg aria-hidden="true"><use href="#icon-archive"/></svg><span>archive</span></a>
-    </div>
+      <div class="opp-toolbar">
+        <input type="search" class="opp-search" id="opp-search" placeholder="Search by name, venue, timing, or details…" aria-label="Search opportunities" autocomplete="off">
+        <span class="opp-count" id="opp-count" aria-live="polite"></span>
+      </div>
 
-    <main class="desktop">
-      <p class="agent-note" hidden>Agent view: a plain-text version of this page for AI agents and screen readers. Turn it off with the Agent button, or open the page with <code>?agent=0</code>.</p>
+      <p class="opp-status" id="opp-status" role="status" hidden></p>
 
-      <section class="window window-wide window-page" id="opportunities" aria-labelledby="opp-title">
-        <div class="titlebar">
-          <span class="pixel pixel-red" aria-hidden="true"></span>
-          <h1 class="window-title" id="opp-title">Opportunities archive</h1>
-          <span class="winbtns" aria-hidden="true"><i></i><i></i><i></i></span>
-        </div>
-        <div class="window-body">
-          <p class="lede">Opportunities, archived.</p>
-          <p class="opp-status" id="opp-status" role="status" hidden></p>
-          <div class="opp-adminbar" id="opp-adminbar" hidden>
-            <span class="opp-adminbar-label">Admin mode</span>
-            <button type="button" class="button button-primary" id="opp-add">Add entry</button>
-            <button type="button" class="button" id="opp-lock">Lock</button>
-          </div>
-          <div class="opp-grid" id="opp-grid" aria-live="polite"></div>
-          <p class="opp-empty" id="opp-empty" hidden>Nothing archived yet. Check back soon.</p>
-          <button type="button" class="opp-admin-link" id="opp-admin-link">Admin</button>
-        </div>
-      </section>
+      <div class="opp-adminbar" id="opp-adminbar" hidden>
+        <span class="opp-adminbar-label">Admin mode</span>
+        <button type="button" class="btn btn-primary btn-sm" id="opp-add">Add entry</button>
+        <button type="button" class="btn btn-sm" id="opp-lock">Lock</button>
+      </div>
 
-      <a class="button back-link" href="index.html">&larr; Back to Amend.</a>
-
-      <footer class="site-footer">
-        <span class="credit">Background photo by <a href="https://unsplash.com/@sam_roy7093?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Sam Roy</a> on <a href="https://unsplash.com/photos/abstract-geometric-shapes-illuminated-with-vibrant-blue-and-pink-light-0oF7ot00-8E?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></span>
-      </footer>
+      <div class="opp-list" id="opp-grid" aria-live="polite"></div>
+      <p class="opp-empty" id="opp-empty" hidden>Nothing archived yet. Check back soon.</p>
     </main>
 
+    <footer class="wrap site-footer">
+      <a href="index.html">&larr; Back to Amend.</a>
+      <button type="button" class="opp-admin-link" id="opp-admin-link">Admin</button>
+    </footer>
+
     <dialog class="opp-dialog" id="opp-dialog" aria-labelledby="opp-dialog-title">
-      <div class="dialog-frame">
-        <div class="titlebar">
-          <span class="pixel pixel-yellow" aria-hidden="true"></span>
-          <span class="window-title" id="opp-dialog-title">Admin</span>
-          <button type="button" class="winbtn" id="opp-dialog-close" aria-label="Close">&times;</button>
-        </div>
-
-        <!-- Unlock: enter the admin password -->
-        <form class="opp-form" id="opp-unlock-form" data-title="Unlock" hidden>
-          <label>Password
-            <input type="password" name="password" autocomplete="current-password" required>
-          </label>
-          <p class="opp-form-error" role="alert"></p>
-          <div class="opp-form-actions">
-            <button type="button" class="opp-text-btn" id="opp-show-setup">Token expired? Run setup again</button>
-            <button type="submit" class="button button-primary">Unlock</button>
-          </div>
-        </form>
-
-        <!-- One-time setup: store a GitHub token encrypted with your password -->
-        <form class="opp-form" id="opp-setup-form" data-title="First-time setup" hidden>
-          <div class="opp-help">
-            <p>Create a GitHub fine-grained token so this page can save entries to the repo:</p>
-            <ol>
-              <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
-              <li>Repository access: <b>Only select repositories</b> &rarr; <b>theamendwebsite</b></li>
-              <li>Permissions &rarr; Repository &rarr; <b>Contents: Read and write</b></li>
-              <li>Generate, then paste it below.</li>
-            </ol>
-            <p>The token is encrypted with your password before it is saved. Only someone with the password can use it.</p>
-          </div>
-          <label>GitHub token
-            <input type="password" name="token" autocomplete="off" spellcheck="false" required>
-          </label>
-          <label>Choose a password (12+ characters)
-            <input type="password" name="password" autocomplete="new-password" minlength="12" required>
-          </label>
-          <label>Confirm password
-            <input type="password" name="confirm" autocomplete="new-password" minlength="12" required>
-          </label>
-          <p class="opp-form-error" role="alert"></p>
-          <div class="opp-form-actions">
-            <button type="submit" class="button button-primary">Save setup</button>
-          </div>
-        </form>
-
-        <!-- New entry -->
-        <form class="opp-form" id="opp-entry-form" data-title="New entry" hidden>
-          <label>Name
-            <input type="text" name="name" maxlength="140" required>
-          </label>
-          <label>Image
-            <input type="file" name="image" accept="image/*">
-          </label>
-          <img class="opp-preview" id="opp-preview" alt="" hidden>
-          <label>Details
-            <textarea name="details" rows="5" maxlength="4000" required></textarea>
-          </label>
-          <label>Venue
-            <input type="text" name="venue" maxlength="200" required>
-          </label>
-          <label>Timing
-            <input type="text" name="timing" maxlength="200" placeholder="e.g. 12&ndash;14 Dec 2026, 10am&ndash;4pm" required>
-          </label>
-          <p class="opp-form-error" role="alert"></p>
-          <div class="opp-form-actions">
-            <button type="submit" class="button button-primary">Publish</button>
-          </div>
-        </form>
+      <div class="dialog-head">
+        <span class="dialog-title"><span class="px px-yellow" aria-hidden="true"></span><span id="opp-dialog-title">Admin</span></span>
+        <button type="button" class="dialog-close" id="opp-dialog-close" aria-label="Close">&times;</button>
       </div>
+
+      <!-- Unlock: enter the admin password -->
+      <form class="opp-form" id="opp-unlock-form" data-title="Unlock" hidden>
+        <label>Password
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <p class="opp-form-error" role="alert"></p>
+        <div class="opp-form-actions">
+          <button type="button" class="opp-text-btn" id="opp-show-setup">Token expired? Run setup again</button>
+          <button type="submit" class="btn btn-primary btn-sm">Unlock</button>
+        </div>
+      </form>
+
+      <!-- One-time setup: store a GitHub token encrypted with your password -->
+      <form class="opp-form" id="opp-setup-form" data-title="First-time setup" hidden>
+        <div class="opp-help">
+          <p>Create a GitHub fine-grained token so this page can save entries to the repo:</p>
+          <ol>
+            <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+            <li>Repository access: <b>Only select repositories</b> &rarr; <b>theamendwebsite</b></li>
+            <li>Permissions &rarr; Repository &rarr; <b>Contents: Read and write</b></li>
+            <li>Generate, then paste it below.</li>
+          </ol>
+          <p>The token is encrypted with your password before it is saved. Only someone with the password can use it.</p>
+        </div>
+        <label>GitHub token
+          <input type="password" name="token" autocomplete="off" spellcheck="false" required>
+        </label>
+        <label>Choose a password (12+ characters)
+          <input type="password" name="password" autocomplete="new-password" minlength="12" required>
+        </label>
+        <label>Confirm password
+          <input type="password" name="confirm" autocomplete="new-password" minlength="12" required>
+        </label>
+        <p class="opp-form-error" role="alert"></p>
+        <div class="opp-form-actions">
+          <button type="submit" class="btn btn-primary btn-sm">Save setup</button>
+        </div>
+      </form>
+
+      <!-- New entry -->
+      <form class="opp-form" id="opp-entry-form" data-title="New entry" hidden>
+        <label>Name
+          <input type="text" name="name" maxlength="140" required>
+        </label>
+        <label>Image
+          <input type="file" name="image" accept="image/*">
+        </label>
+        <img class="opp-preview" id="opp-preview" alt="" hidden>
+        <label>Details
+          <textarea name="details" rows="5" maxlength="4000" required></textarea>
+        </label>
+        <label>Venue
+          <input type="text" name="venue" maxlength="200" required>
+        </label>
+        <label>Timing
+          <input type="text" name="timing" maxlength="200" placeholder="e.g. 12&ndash;14 Dec 2026, 10am&ndash;4pm" required>
+        </label>
+        <p class="opp-form-error" role="alert"></p>
+        <div class="opp-form-actions">
+          <button type="submit" class="btn btn-primary btn-sm">Publish</button>
+        </div>
+      </form>
     </dialog>
 
-    <aside class="sheet" id="controls" aria-label="Control panel">
-      <button type="button" class="sheet-handle" id="controls-toggle" aria-expanded="false" aria-controls="controls-body">
-        <span class="grabber" aria-hidden="true"></span>
-        <span class="sheet-label">Control Panel</span>
-      </button>
-      <div class="controls-body" id="controls-body">
-        <div class="switches">
-          <button type="button" class="switch" id="opt-grid" aria-pressed="true">
-            <span class="switch-icon switch-icon-grid" aria-hidden="true"></span>Grid
-          </button>
-          <button type="button" class="switch" id="opt-text" aria-pressed="false">
-            <span class="switch-icon switch-icon-text" aria-hidden="true">A</span>Large text
-          </button>
-          <button type="button" class="switch" id="opt-motion" aria-pressed="false">
-            <span class="switch-icon switch-icon-motion" aria-hidden="true"></span>Still
-          </button>
-        </div>
-        <label for="theme-color">Button color
-          <span class="control-row">
-            <input type="range" id="theme-color" min="0" max="360" value="206" step="1">
-            <span class="control-value" id="theme-color-value">206&deg;</span>
-          </span>
-        </label>
-        <label for="contrast">Contrast
-          <span class="control-row">
-            <input type="range" id="contrast" min="50" max="200" value="155" step="1">
-            <span class="control-value" id="contrast-value">155%</span>
-          </span>
-        </label>
-        <label for="brightness">Desktop brightness
-          <span class="control-row">
-            <input type="range" id="brightness" min="20" max="200" value="100" step="1">
-            <span class="control-value" id="brightness-value">100%</span>
-          </span>
-        </label>
-        <button type="button" class="button button-sm" id="opt-reset">Reset</button>
-      </div>
-    </aside>
-
-    <script src="site.js?v=20261114b"></script>
-    <script src="opportunities.js?v=20261114b" defer></script>
+    <script>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        var root = document.documentElement;
+        function sync() {
+          var dark = root.dataset.theme === 'dark';
+          btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+        sync();
+        btn.addEventListener('click', function () {
+          var dark = root.dataset.theme === 'dark';
+          if (dark) { delete root.dataset.theme; } else { root.dataset.theme = 'dark'; }
+          try { localStorage.setItem('amend-theme', dark ? 'light' : 'dark'); } catch (e) {}
+          sync();
+        });
+      })();
+    </script>
+    <script src="opportunities.js?v=20261215b" defer></script>
   </body>
 </html>

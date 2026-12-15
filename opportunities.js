@@ -1,13 +1,4 @@
-/* ============================================================
-   Opportunities archive
-   - Public visitors: entries are read from data/opportunities.json.
-   - Admin: a GitHub fine-grained token (Contents: read/write on this
-     repo only) is stored in data/admin.json, encrypted with AES-GCM
-     using a key derived from your password (PBKDF2-SHA256). Entering
-     the password decrypts the token in memory, and new entries are
-     committed straight to the repo through the GitHub API. GitHub
-     Pages then republishes the site (usually within a minute).
-   ============================================================ */
+/* Opportunities archive: public reader + instant search + encrypted GitHub-backed admin. */
 (function () {
   'use strict';
 
@@ -20,12 +11,15 @@
   var MAX_IMAGE_DIM = 1400;
 
   var entries = [];
-  var token = null;            // decrypted GitHub token, kept in memory only
-  var localImages = {};        // id -> data URL, shown until Pages republishes
+  var query = '';
+  var token = null;
+  var localImages = {};
 
   var $ = function (id) { return document.getElementById(id); };
   var grid = $('opp-grid');
   var empty = $('opp-empty');
+  var countEl = $('opp-count');
+  var searchInput = $('opp-search');
   var statusEl = $('opp-status');
   var adminBar = $('opp-adminbar');
   var adminLink = $('opp-admin-link');
@@ -36,7 +30,6 @@
   var entryForm = $('opp-entry-form');
   var preview = $('opp-preview');
 
-  /* ---------------------------  encoding helpers  --------------------------- */
   function bytesToB64(bytes) {
     var s = '';
     for (var i = 0; i < bytes.length; i += 0x8000) {
@@ -53,7 +46,6 @@
   function utf8ToB64(str) { return bytesToB64(new TextEncoder().encode(str)); }
   function b64ToUtf8(b64) { return new TextDecoder().decode(b64ToBytes(b64)); }
 
-  /* ---------------------------  crypto  --------------------------- */
   async function deriveKey(password, salt, iterations) {
     var base = await crypto.subtle.importKey(
       'raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
@@ -77,7 +69,6 @@
     return new TextDecoder().decode(pt);
   }
 
-  /* ---------------------------  GitHub API  --------------------------- */
   async function gh(path, opts) {
     opts = opts || {};
     var res = await fetch(API + path + (opts.method ? '' : '?ref=' + REPO.branch + '&t=' + Date.now()), {
@@ -93,7 +84,7 @@
     if (res.status === 404 && opts.allow404) return null;
     if (!res.ok) {
       var msg = '';
-      try { msg = (await res.json()).message || ''; } catch (e) { /* ignore */ }
+      try { msg = (await res.json()).message || ''; } catch (e) {}
       var err = new Error('GitHub said ' + res.status + (msg ? ': ' + msg : ''));
       err.status = res.status;
       throw err;
@@ -110,8 +101,6 @@
     return gh(path, { method: 'DELETE', body: { message: message, sha: sha, branch: REPO.branch } });
   }
 
-  // Read-modify-write data/opportunities.json, retrying once if someone
-  // (e.g. another tab) changed it in between.
   async function updateEntries(mutate, message) {
     for (var attempt = 0; attempt < 2; attempt++) {
       var file = await getFile(DATA_PATH);
@@ -128,7 +117,6 @@
     }
   }
 
-  /* ---------------------------  rendering  --------------------------- */
   function setStatus(text) {
     statusEl.textContent = text || '';
     statusEl.hidden = !text;
@@ -141,8 +129,6 @@
     return n;
   }
 
-  // Turns web addresses in plain text into links. Built from text nodes
-  // and elements (never innerHTML), so entry text can't inject markup.
   var URL_RE = /\bhttps?:\/\/[^\s<>"'|]+/gi;
   function linkify(parent, text) {
     text = String(text || '');
@@ -150,8 +136,6 @@
     URL_RE.lastIndex = 0;
     while ((m = URL_RE.exec(text))) {
       var url = m[0];
-      // Leave sentence punctuation after the address out of the link,
-      // keeping a closing bracket only if the address opened one.
       while (/[.,;:!?)\]]$/.test(url)) {
         var ch = url.slice(-1);
         if (ch === ')' && (url.split('(').length > url.split(')').length - 1)) break;
@@ -179,25 +163,51 @@
     return box;
   }
 
-  function render() {
-    grid.textContent = '';
-    empty.hidden = entries.length > 0;
-    entries.forEach(function (entry) {
-      var card = el('article', 'opp-card');
+  function matchesQuery(entry, q) {
+    if (!q) return true;
+    var hay = ((entry.name || '') + ' ' + (entry.details || '') + ' ' +
+               (entry.venue || '') + ' ' + (entry.timing || '')).toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
 
+  function render() {
+    var q = query.trim().toLowerCase();
+    var filtered = q ? entries.filter(function (e) { return matchesQuery(e, q); }) : entries;
+
+    grid.textContent = '';
+    if (countEl) {
+      countEl.textContent = q
+        ? filtered.length + ' of ' + entries.length + ' entries'
+        : entries.length + (entries.length === 1 ? ' entry' : ' entries');
+    }
+
+    if (filtered.length === 0) {
+      empty.textContent = q
+        ? 'No opportunities match "' + query.trim() + '".'
+        : 'Nothing archived yet. Check back soon.';
+      empty.hidden = false;
+      return;
+    }
+    empty.hidden = true;
+
+    var frag = document.createDocumentFragment();
+    filtered.forEach(function (entry) {
       var src = localImages[entry.id] ||
         (typeof entry.image === 'string' && entry.image.indexOf(IMG_DIR) === 0 ? entry.image : '');
+      var card = el('article', src ? 'opp-card has-img' : 'opp-card');
+
       if (src) {
         var img = el('img', 'opp-card-img');
         img.src = src;
         img.alt = entry.name || '';
         img.loading = 'lazy';
+        img.decoding = 'async';
         img.onerror = function () { img.replaceWith(noImage('Image unavailable')); };
         card.appendChild(img);
       }
 
       var body = el('div', 'opp-card-body');
-      body.appendChild(el('h3', 'opp-card-name', entry.name));
+      body.appendChild(el('h2', 'opp-card-name', entry.name));
       body.appendChild(linkify(el('div', 'opp-card-details'), entry.details));
 
       var meta = el('dl', 'opp-card-meta');
@@ -206,7 +216,7 @@
         meta.appendChild(el('dt', null, pair[0]));
         meta.appendChild(linkify(el('dd'), pair[1]));
       });
-      body.appendChild(meta);
+      if (meta.childNodes.length) body.appendChild(meta);
 
       if (token) {
         var del = el('button', 'opp-delete', 'Delete');
@@ -215,13 +225,14 @@
         body.appendChild(del);
       }
       card.appendChild(body);
-      grid.appendChild(card);
+      frag.appendChild(card);
     });
+    grid.appendChild(frag);
   }
 
   async function loadPublic() {
     try {
-      var res = await fetch(DATA_PATH + '?t=' + Date.now(), { cache: 'no-store' });
+      var res = await fetch(DATA_PATH, { cache: 'no-cache' });
       entries = res.ok ? await res.json() : [];
       if (!Array.isArray(entries)) entries = [];
     } catch (e) {
@@ -230,15 +241,12 @@
     render();
   }
 
-  // When unlocked, read straight from GitHub so recent edits show
-  // even before Pages has republished.
   async function loadFromRepo() {
     var file = await getFile(DATA_PATH);
     entries = file ? JSON.parse(b64ToUtf8(file.content) || '[]') : [];
     render();
   }
 
-  /* ---------------------------  dialog  --------------------------- */
   function showForm(form) {
     [unlockForm, setupForm, entryForm].forEach(function (f) {
       f.hidden = f !== form;
@@ -279,10 +287,9 @@
     adminBar.hidden = false;
     adminLink.hidden = true;
     render();
-    loadFromRepo().catch(function () { /* keep the public copy */ });
+    loadFromRepo().catch(function () {});
   }
 
-  /* ---------------------------  handlers  --------------------------- */
   unlockForm.addEventListener('submit', async function (ev) {
     ev.preventDefault();
     var password = unlockForm.password.value;
@@ -314,8 +321,6 @@
     if (pw !== setupForm.confirm.value) return formError(setupForm, 'Passwords do not match.');
     setBusy(setupForm, true, 'Saving…');
     try {
-      // Checks the token can read the repo, and gets the current sha if
-      // admin.json already exists (re-running setup).
       var existing = await getFile(ADMIN_PATH, tok);
       var blob = await encryptToken(tok, pw);
       await putFile(ADMIN_PATH, utf8ToB64(JSON.stringify(blob, null, 2) + '\n'),
@@ -352,7 +357,7 @@
         var canvas = document.createElement('canvas');
         canvas.width = w; canvas.height = h;
         var ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#000';
+        ctx.fillStyle = '#fff';
         ctx.fillRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
         URL.revokeObjectURL(url);
@@ -432,6 +437,13 @@
       btn.textContent = 'Delete';
       setStatus('Could not delete: ' + e.message);
     }
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      query = searchInput.value;
+      render();
+    });
   }
 
   adminLink.addEventListener('click', openAdmin);
