@@ -1127,21 +1127,54 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 680px) {
   .header-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px 12px;
+    min-height: 0;
+    padding-top: 12px;
+    padding-bottom: 10px;
   }
 
   .header-right {
-    width: 100%;
-    justify-content: space-between;
+    display: contents;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .theme-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    width: 34px;
+    height: 34px;
+  }
+
+  .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 4px;
+    margin: 0 calc(var(--pad-x) * -1);
+    padding: 0 var(--pad-x) 2px;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
   }
 
   .nav a {
-    padding: 5px 10px;
-    font-size: 14px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 6px 12px;
+    font-size: 13.5px;
   }
 
   .opp-card-meta {
