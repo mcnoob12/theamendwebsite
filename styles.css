@@ -51,7 +51,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 500 17px/1.65 var(--font-sans);
+  font: 500 17px/1.75 var(--font-sans);
+  letter-spacing: 0.004em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -485,22 +486,22 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 }
 
 .lede {
-  margin: 0 0 22px;
-  font-size: clamp(26px, 3vw, 38px);
+  margin: 0 0 26px;
+  font-size: clamp(25px, 3vw, 38px);
   font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.18;
+  letter-spacing: -0.03em;
+  line-height: 1.28;
   color: var(--ink);
 }
 
 .prose-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px clamp(28px, 4vw, 56px);
+  gap: 22px clamp(32px, 4.5vw, 60px);
 }
 
 .section-body p {
-  margin: 0 0 16px;
+  margin: 0 0 20px;
   color: var(--ink-body);
   font-weight: 500;
 }
@@ -513,7 +514,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   font-weight: 800;
   font-size: 19px;
   color: var(--ink);
-  margin-top: 8px;
+  margin-top: 12px;
 }
 
 /* ---- Beliefs list ---- */
@@ -630,10 +631,10 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 }
 
 .project-card p {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-size: 15.5px;
   font-weight: 500;
-  line-height: 1.62;
+  line-height: 1.72;
   color: var(--ink-body);
 }
 
@@ -869,9 +870,9 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 }
 
 .opp-card-details {
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 500;
-  line-height: 1.65;
+  line-height: 1.75;
   color: var(--ink-body);
   white-space: pre-line;
   overflow-wrap: anywhere;
@@ -1136,6 +1137,65 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 }
 
 @media (max-width: 680px) {
+  :root {
+    --pad-x: 22px;
+  }
+
+  body {
+    font-size: 16.5px;
+    line-height: 1.8;
+    letter-spacing: 0.008em;
+  }
+
+  .hero {
+    gap: 36px;
+    padding: 40px 0 44px;
+  }
+
+  .hero-tagline {
+    line-height: 1.26;
+    margin-bottom: 26px;
+  }
+
+  .section {
+    gap: 18px;
+    padding: 48px 0;
+  }
+
+  .lede {
+    font-size: clamp(23px, 6.2vw, 30px);
+    line-height: 1.32;
+    letter-spacing: -0.022em;
+    margin-bottom: 22px;
+  }
+
+  .prose-grid {
+    gap: 20px;
+  }
+
+  .section-body p {
+    margin-bottom: 20px;
+  }
+
+  .project-card {
+    padding: 24px 20px;
+  }
+
+  .project-card p {
+    font-size: 15.5px;
+    line-height: 1.78;
+    margin-bottom: 16px;
+  }
+
+  .belief-list li {
+    padding: 20px;
+    gap: 8px;
+  }
+
+  .belief-list span {
+    line-height: 1.68;
+  }
+
   .header-inner {
     display: grid;
     grid-template-columns: 1fr auto;
